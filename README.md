@@ -6,7 +6,7 @@ These are the instructions I use for recurring work with coding agents. Pick the
 
 Try [catch-up](skills/catch-up/SKILL.md) on a project you know. Ask "Where were we?" and check the answer against the current branch. The agent should give you the goal, progress, remaining work and a recommendation in under 150 words.
 
-Ask during a task and the agent should send a progress update, then continue the task in the same turn. Ask in an idle thread and you should get just the recap. If you ask the agent to pause, it should stay paused.
+Ask during a task and the agent should send a progress update, then continue the task in the same turn. Ask in an idle thread and you should get just the recap. If you ask the agent to pause, it should stay paused. In T3 Code, a thread whose work is finished is settled with a one-line reason instead of a recap.
 
 If your agent reads `~/.agents/skills`, run this from the repository root. The command stops if you already have a copy or link named `catch-up`.
 
@@ -22,7 +22,7 @@ For other skills, copy the entire folder. Keep the scripts, data files and licen
 
 | Skill | What it does |
 | --- | --- |
-| [catch-up](skills/catch-up/SKILL.md) | Gives a read-only recap and keeps work in progress moving. |
+| [catch-up](skills/catch-up/SKILL.md) | Gives a read-only recap and keeps work in progress moving. In T3 Code, settles or snoozes a thread that needs nothing from you. |
 | [handoff](skills/handoff/SKILL.md) | Saves work on a branch and records what the next session should do. It can push and post updates with permission. |
 | [im-stuck](skills/im-stuck/SKILL.md) | Helps an agent decide when to keep trying and when to ask for a decision. |
 | [babysit-pr](skills/babysit-pr/SKILL.md) | Follows a Forgejo pull request through checks and review. Can change code. Uses `im-stuck`. |
@@ -61,4 +61,4 @@ tests/test_agent_wrappers.sh
 
 ## Credits
 
-[Lauren Tan's p-stack](https://github.com/poteto/plugins) informed `im-stuck` and supplied material for `no-comments` and `unslop`. Each of those folders includes the p-stack MIT notice.
+[Lauren Tan's p-stack](https://github.com/poteto/plugins) informed `im-stuck` and supplied material for `no-comments` and `unslop`. Each of those folders includes the p-stack MIT notice. The settle step in `catch-up` is based on [Theo Browne's tstack](https://github.com/t3dotgg/tstack).

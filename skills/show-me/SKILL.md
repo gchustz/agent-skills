@@ -8,3 +8,4 @@ If the user wants a browser link or T3 HTML is unavailable, serve the page and s
 Use localhost only on the user's machine. Keep the site private unless the user asks to publish it.
 Never use AI provider hosting, Claude Docs or Artifacts, or ChatGPT Pages, Canvas or Sites in Codex.
 Never use Antigravity artifacts, Gemini Canvas or Google Docs.
+If you're already working on a task, do this and then continue that task in the same turn without waiting for a reply. Respect any pause or stop request.
