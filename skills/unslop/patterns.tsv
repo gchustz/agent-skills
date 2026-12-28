@@ -1,0 +1,26 @@
+# slopscan patterns: category<TAB>mode<TAB>extended regex<TAB>advice
+# mode: w = whole words, case-insensitive; i = case-insensitive; c = case-sensitive;
+#       l = case-sensitive, with Markdown links blanked.
+# A regex starting with ^ is anchored to the start of the text line.
+style	i	—	em dash: end the sentence or use a comma
+style	i	 – | -- 	dash stand-in: end the sentence or use a comma
+style	i	“|”|‘|’	curly quote: use straight quotes
+style	i	✅|🎉|🚀|✨|🔥|💡|👉|📌	decorative emoji: say it in words
+style	c	^#{1,6} [A-Z][a-z]+( [A-Z][a-z]+){2,}	title case heading: use sentence case
+style	c	^[[:space:]]*([-*]|[0-9]+\.) \*\*([[:alnum:]]+(['-][[:alnum:]]+)*'?)([^[:alnum:]*'-][^*]*)?:\*\* +\2([^[:alnum:]'-]|$)	label restates its line: cut the label or the repeat
+vocabulary	w	delve[sd]?|delving|tapestry|testament|pivotal|crucial|vibrant|intricate|interplay|meticulous(ly)?|holistic|realm|showcas(e|es|ed|ing)|underscor(e|es|ed|ing)|foster(s|ed|ing)?|garner(s|ed|ing)?|enduring|enhanc(e|es|ed|ing)	AI vocabulary: use the plain word
+vocabulary	w	seamless(ly)?|groundbreaking|cutting-edge|state-of-the-art|game-?changer|production-ready|world-class|best-in-class|powerful|robust|comprehensive	promotional word: say what it does (fine if literally true)
+vocabulary	w	utiliz(e|es|ed|ing)|leverag(e|es|ed|ing)|facilitat(e|es|ed|ing)|empower(s|ed|ing)?|streamlin(e|es|ed|ing)|numerous|in the event that	fancy synonym: use, help, many, if
+vocabulary	w	substrate|nexus|locus|paradigm|bedrock|north star|deep dive|low-hanging fruit|move the needle|circle back	abstract metaphor: use the concrete word
+content	i	pivotal moment|testament to|evolving landscape|setting the stage|indelible|deeply rooted|plays an? (key|vital|crucial|pivotal|central) role|in today's	significance inflation: say what happened
+content	w	serves as|stands as|boasts	copula avoidance: write "is" or "has"
+content	i	(it|this|that)('s| is) not (just|only|merely|simply)|(^|[^[:alnum:]])not (just|only|merely|simply) ([^.!?]|[.][^ ])* but( also)?( |$)	negative parallelism: state the point directly
+content	i	experts (say|believe|agree)|studies (show|suggest)|industry (reports|experts)|some (critics|people) (argue|say)|it is (widely|generally) (believed|accepted)	vague attribution: name the source or cut
+content	i	the future (looks|is) bright|exciting (times|possibilities)|^(in conclusion|in summary|to summari[sz]e|overall),	generic conclusion: end on the last real fact or action
+chatbot	i	great question|you'?re (absolutely|totally|completely) right|^(certainly|absolutely|of course)!|i hope (this|that) helps|happy to help|feel free to|let me know if|smoking gun	chatbot phrase: cut it
+chatbot	i	should i (proceed|continue|go ahead)|would you like me to|shall i|unless you (want|prefer|would)|do you want me to	permission-seeking: does the user need to decide? (see im-stuck)
+chatbot	i	(^|[.!] )(let me|now i'?ll|i'?ll now|now let me|i'?m going to now)	narration: report what you did, not what you will do
+chatbot	w	successfully|fully (functional|working|tested)|working perfectly|everything (works|is working)	success theatre: give the check and its result
+filler	i	in order to|due to the fact|it is (important|worth) (to note|noting)|it'?s worth noting|needless to say|at the end of the day|when it comes to|in terms of|a (wide|broad) (range|variety|array) of	filler: shorten or cut
+hedge	i	could potentially|might potentially|may potentially|possibly could|it (could|might) be argued|should (now )?work|ought to work|seems to work	hedge: one hedge with its reason, or verify and say what you saw
+links	l	(^|[^[:alnum:]#!/&])[#!][0-9]{2,5}([^0-9[:alpha:]]|$)	bare PR or issue number: say what the item is and link it (a bare number is fine in a commit or PR body, where the forge links it)
