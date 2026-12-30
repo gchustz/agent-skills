@@ -9,6 +9,7 @@ description: >
 # Babysit a PR
 
 1. Watch the PR and monitor for changes.
+   Set a timeout on every wait and recheck the PR when it expires.
 2. Major and blocking issues that are valid should be fixed. Otherwise, only apply changes if
    they make the code genuinely better. Respect the original scope of the changes.
 3. Only when and if the PR is green or closed, return to the user and let them know. If they
